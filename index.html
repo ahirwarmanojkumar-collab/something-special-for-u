@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ultimate Cute Love Playground ✨</title>
+  <style>
+    :root{
+      --bg1:#5b5bd6;--bg2:#ff5bbd;--bg3:#ff7a7a;--glass:rgba(255,255,255,.12);
+      --white80:rgba(255,255,255,.85);--white40:rgba(255,255,255,.4)
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:#fff; overflow:hidden; background:
+        radial-gradient(1000px 500px at 20% 10%, rgba(255,255,255,.18), transparent 60%),
+        radial-gradient(800px 400px at 80% 90%, rgba(255,255,255,.12), transparent 60%),
+        linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 220% 220%; animation:bgShift 18s ease-in-out infinite;
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">💖</text></svg>') 0 0, auto;
+    }
+    @keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    /* Floating bubbles */
+    .bubbles{position:fixed; inset:0; pointer-events:none; overflow:hidden;}
+    .bubble{position:absolute; bottom:-120px; border-radius:50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.5), rgba(255,255,255,0)); filter:blur(.5px); opacity:.35; animation:floatUp linear infinite;}
+    @keyframes floatUp{from{transform:translateY(0)}to{transform:translateY(-130vh)}}
+
+    /* Container card */
+    .wrap{position:relative; height:100vh; display:grid; place-items:center;}
+    .card{width:min(94vw, 680px); background:var(--glass); border:1px solid rgba(255,255,255,.25); backdrop-filter: blur(16px);
+      border-radius:32px; padding:26px 22px; box-shadow:0 20px 60px rgba(0,0,0,.25); text-align:center}
+    .title{font-weight:1000; letter-spacing:.5px; font-size:clamp(24px,4.6vw,40px); margin:6px 0 2px}
+    .subtitle{opacity:.92; font-size:clamp(13px,2.4vw,16px)}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:999px; border:1px solid var(--white40); background:rgba(255,255,255,.96); color:#6b1b63; font-weight:900; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.15); transition:.2s transform, .2s box-shadow}
+    .btn:hover{transform:translateY(-1px); box-shadow:0 16px 28px rgba(0,0,0,.24)}
+    .btn-ghost{background:transparent; color:#fff}
+    .input{width:100%; padding:12px 16px; border-radius:18px; border:1px solid var(--white40); background:rgba(255,255,255,.15); color:#fff; outline:none; font-size:16px}
+
+    .row{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:12px}
+    .step-dots{display:flex; gap:8px; justify-content:center; margin-top:16px}
+    .dot{width:28px; height:6px; border-radius:999px; background:rgba(255,255,255,.35)}
+    .dot.active{background:#fff}
+
+    .avatar{display:grid; place-items:center; width:78px; height:78px; border-radius:50%; background:rgba(255,255,255,.22); margin:0 auto 12px; font-size:34px; box-shadow:0 8px 24px rgba(0,0,0,.2)}
+
+    /* Runaway button */
+    .run-zone{position:relative; height:110px; display:flex; align-items:center; justify-content:center}
+    .runaway{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);}
+
+    /* Evil eye charm */
+    .evil-eye{width:70px;height:70px; border-radius:50%; background:#1e6bff; display:inline-grid; place-items:center; box-shadow:0 8px 20px rgba(0,0,0,.25); animation:spin 9s linear infinite}
+    .eye-mid{width:48px; height:48px; border-radius:50%; background:#fff; display:grid; place-items:center}
+    .eye-dot{width:18px; height:18px; border-radius:50%; background:#001b44}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* Stage transitions */
+    .hide{display:none}
+    .fade-enter{animation:fadeIn .6s ease both}
+    @keyframes fadeIn{from{opacity:.0; transform:translateY(10px) scale(.98)} to{opacity:1; transform:translateY(0) scale(1)}}
+
+    /* Popup emojis */
+    .pop{position:fixed; pointer-events:none; font-size:28px; animation:pop 800ms cubic-bezier(.17,.67,.65,1.35) forwards}
+    @keyframes pop{0%{transform:translate(-50%,-50%) scale(.2); opacity:0} 60%{transform:translate(-50%,-70%) scale(1.2); opacity:1} 100%{transform:translate(-50%,-120%) scale(.9); opacity:0}}
+
+    /* Hearts fireworks */
+    .heart{position:fixed; pointer-events:none; font-size:22px; opacity:0; will-change:transform,opacity}
+
+    /* Final scene */
+    .love{font-size:clamp(28px,5vw,44px); font-weight:1000; letter-spacing:.5px; text-shadow:0 2px 20px rgba(0,0,0,.25)}
+    .hug{font-size:64px; display:inline-block; animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
+
+    /* Bottom vibe */
+    .vibe{position:fixed; bottom:10px; left:0; right:0; display:flex; gap:8px; justify-content:center; opacity:.85}
+    .chip{padding:4px 10px; border-radius:999px; border:1px solid var(--white40); background:rgba(255,255,255,.12); font-size:14px}
+
+    /* Mouse-trail hearts */
+    .trail{position:fixed; pointer-events:none; font-size:16px; opacity:0; transform:translate(-50%,-50%) scale(.6); animation:trail 900ms ease forwards}
+    @keyframes trail{10%{opacity:1} 100%{opacity:0; transform:translate(-50%,-130%) scale(1.2)}}
+
+    /* Side sprites */
+    .sprite{position:fixed; bottom:10%; font-size:48px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.28)); animation:spriteIn 9s ease-in-out forwards}
+    @keyframes spriteIn{0%{transform:translateX(var(--from)) rotate(0deg); opacity:0} 18%{opacity:1} 50%{transform:translateX(0) rotate(8deg)} 85%{transform:translateX(var(--to)) rotate(-6deg); opacity:1} 100%{opacity:0}}
+    .wave{display:inline-block; animation:wave 1.4s ease-in-out infinite}
+    @keyframes wave{0%,100%{transform:rotate(0)} 50%{transform:rotate(18deg)}}
+
+    /* Love notes */
+    .note{position:fixed; font-size:16px; padding:8px 12px; border-radius:16px; border:1px solid var(--white40); background:rgba(255,255,255,.14); backdrop-filter:blur(6px); animation:note 8s linear forwards}
+    @keyframes note{0%{transform:translate(-50%, 40px); opacity:0} 10%{opacity:1} 100%{transform:translate(-50%, -60vh); opacity:0}}
+
+    /* Mini-game panda */
+    .game-zone{position:relative; width:100%; height:240px; border-radius:18px; background:rgba(255,255,255,.12); display:grid; place-items:center; overflow:hidden; border:1px dashed rgba(255,255,255,.35)}
+    .panda{position:absolute; font-size:48px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.28)); transition:transform .18s}
+
+    /* Hidden hearts */
+    .hidden-heart{position:fixed; font-size:18px; opacity:.65; transition:transform .2s, opacity .2s}
+    .hidden-heart:hover{transform:scale(1.3); opacity:1}
+  </style>
+</head>
+<body>
+  <div class="bubbles" id="bubbles"></div>
+
+  <div class="wrap">
+    <div class="card fade-enter" id="stage0">
+      <div class="avatar">🐻‍❄️</div>
+      <div class="title">Hello <span id="who">Cutieee</span>! 🫶</div>
+      <p class="subtitle">Welcome to the cutest little playground I built just for you… ready?</p>
+      <div class="row">
+        <input id="name" class="input" placeholder="Your cute name (optional)" />
+        <button class="btn" id="next0">Start ✨</button>
+      </div>
+      <div class="step-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <div class="card hide" id="stage1">
+      <div class="avatar">🧿</div>
+      <div class="title">Protected by the evil eye</div>
+      <p class="subtitle">Are you still mad at me?</p>
+      <div style="margin-top:10px"><span class="evil-eye"><span class="eye-mid"><span class="eye-dot"></span></span></span></div>
+      <div class="run-zone" style="margin-top:18px">
+        <button class="btn" id="okBtn">Not anymore ❤️</button>
+        <button class="btn btn-ghost runaway" id="noBtn">Still 😡</button>
+      </div>
+      <small style="opacity:.8">(You can never click “Still” 😜)</small>
+      <div class="step-dots"><span class="dot active"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <div class="card hide" id="stage2">
+      <div class="avatar">🐼</div>
+      <div class="title">Panda party time!</div>
+      <p class="subtitle">Tap anywhere for cute animals & hearts. Try the mini‑game and then continue!</p>
+
+      <div class="game-zone" id="game">
+        <div class="panda" id="panda">🐼</div>
+        <div style="position:absolute; top:10px; left:12px; font-size:14px; opacity:.9">Catch the panda <b id="score">0</b>/5</div>
+        <div style="position:absolute; bottom:10px; right:12px; font-size:14px; opacity:.9">Tip: it moves faster! 🏃‍♀️</div>
+      </div>
+      <div class="row">
+        <button class="btn" id="moreHearts">More hearts 💖</button>
+        <button class="btn" id="next2">Next ➜</button>
+      </div>
+      <div class="step-dots"><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+    </div>
+
+    <div class="card hide" id="stage3">
+      <div class="avatar">🧮</div>
+      <div class="title">Okay, genius time!</div>
+      <p class="subtitle">What is <b>1 + 1</b> ? (Hint: cutest even number)</p>
+      <div class="row">
+        <input id="ans" class="input" inputmode="numeric" pattern="[0-9]*" style="width:140px; text-align:center" placeholder="?" />
+        <button class="btn" id="submitAns">Submit</button>
+      </div>
+      <div id="hint" style="height:18px; margin-top:8px; opacity:.85"></div>
+      <div class="step-dots"><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot"></span></div>
+    </div>
+
+    <div class="card hide" id="stage4">
+      <div class="avatar">🫂</div>
+      <div class="title love">I LOVE YOU 1000% 💜</div>
+      <p class="subtitle">Koala hugs forever <span id="youName2">Cutieee</span>! (Tap for fireworks)</p>
+      <div style="margin-top:10px"><span class="hug">🫂</span></div>
+      <div class="row">
+        <button class="btn" id="fireBtn">Fireworks 💞</button>
+        <button class="btn btn-ghost" id="again">Play again ↻</button>
+      </div>
+      <div class="step-dots"><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span><span class="dot active"></span></div>
+    </div>
+  </div>
+
+  <div class="vibe"><span class="chip">♡</span><span class="chip">⋆</span><span class="chip">✦</span></div>
+
+  <script>
+    // ---------- Short helpers ----------
+    const $ = (sel)=>document.querySelector(sel);
+    const show = (id)=>{
+      document.querySelectorAll('.card').forEach(c=>c.classList.add('hide'));
+      const el = document.getElementById(id); el.classList.remove('hide'); el.classList.add('fade-enter');
+      setTimeout(()=>el.classList.remove('fade-enter'),650);
+    };
+
+    // ---------- Background bubbles ----------
+    const bubbles = document.getElementById('bubbles');
+    for(let i=0;i<28;i++){
+      const d = document.createElement('div'); d.className='bubble';
+      const size = 18 + Math.random()*80; d.style.width=d.style.height=size+'px';
+      d.style.left = Math.random()*100+'%';
+      d.style.animationDuration = (8+Math.random()*14)+'s';
+      d.style.animationDelay = (Math.random()*6)+'s';
+      d.style.opacity = 0.16 + Math.random()*0.28;
+      bubbles.appendChild(d);
+    }
+
+    // ---------- Floating emoji generator ----------
+    const EMOJIS = ['🐼','🐨','🐻‍❄️','🐱','🐧','🐰','🦊','🐶','🐻','🦝','🐹','🦁','🐯','🐮','🦄','🐥','🐣','🐸','🐙','🐳','🐋','🌸','💖','💞','💓','💘'];
+    function randomEmoji(x,y){
+      const s = document.createElement('div'); s.className='pop'; s.textContent = EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+      s.style.left = x+'px'; s.style.top = y+'px'; document.body.appendChild(s);
+      setTimeout(()=>s.remove(),820);
+    }
+    document.addEventListener('click', (e)=>{ if(!e.target.closest('.btn')) randomEmoji(e.clientX,e.clientY); });
+
+    // ---------- Heart fireworks ----------
+    function heartFireworks(x,y, count=36){
+      const types = ['💖','💜','💗','💓','💞','💘'];
+      for(let i=0;i<count;i++){
+        const span = document.createElement('span'); span.className='heart';
+        span.textContent = types[i%types.length]; span.style.left=x+'px'; span.style.top=y+'px';
+        const angle=(Math.PI*2*i)/count + (Math.random()*0.6); const r=40+Math.random()*120;
+        const tx = Math.cos(angle)*r, ty=Math.sin(angle)*r;
+        span.style.transform = `translate(${tx}px, ${ty}px)`; span.style.transition = 'transform 900ms cubic-bezier(.17,.67,.65,1.33), opacity 900ms';
+        span.style.opacity='1'; document.body.appendChild(span);
+        requestAnimationFrame(()=>{
+          span.style.transform = `translate(${tx*1.6}px, ${ty*1.6}px)`; span.style.opacity='0';
+          setTimeout(()=>span.remove(), 920);
+        });
+      }
+    }
+
+    // ---------- Mouse-trail hearts ----------
+    let trailSkip=0;
+    function spawnTrail(x,y){
+      const t=document.createElement('div'); t.className='trail'; t.textContent=['💖','💗','💓','💞'][Math.floor(Math.random()*4)];
+      t.style.left=x+'px'; t.style.top=y+'px'; document.body.appendChild(t); setTimeout(()=>t.remove(),920);
+    }
+    window.addEventListener('pointermove', (e)=>{ if((trailSkip=(trailSkip+1)%2)===0) spawnTrail(e.clientX, e.clientY); });
+
+    // ---------- Side cute sprites ----------
+    function spawnSprite(){
+      const el=document.createElement('div'); el.className='sprite';
+      el.textContent=['🐼','🐨','🐰','🐱','🐻','🐧','🦊'][Math.floor(Math.random()*7)];
+      const fromLeft=Math.random()>.5; const xFrom= fromLeft? '-120vw' : '120vw'; const xTo = fromLeft? '100vw' : '-100vw';
+      el.style.setProperty('--from', xFrom); el.style.setProperty('--to', xTo);
+      el.style.left = fromLeft? '4vw' : 'unset'; el.style.right = fromLeft? 'unset' : '4vw';
+      el.style.bottom = (8 + Math.random()*40)+'vh';
+      el.addEventListener('click', (e)=>{ heartFireworks(e.clientX,e.clientY,28); el.remove(); });
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(), 9000);
+    }
+    setInterval(spawnSprite, 4200);
+
+    // ---------- Floating love notes ----------
+    const NOTES = [
+      "You're my sunshine ☀️","Bestie + soulmate 💞","Cutest human alert 🚨","Pookie bear 🐻","My happy place 🏡",
+      "Forever us ♾️","Koala hugs 🐨","I pick you. Always 🌷","You're magic ✨","Smol + precious 🧸"
+    ];
+    function spawnNote(){
+      const n=document.createElement('div'); n.className='note';
+      n.textContent=NOTES[Math.floor(Math.random()*NOTES.length)];
+      const x= 15 + Math.random()*70; n.style.left=x+'%'; n.style.bottom='-10px';
+      document.body.appendChild(n); setTimeout(()=>n.remove(), 8000);
+    }
+    setInterval(spawnNote, 5200);
+
+    // ---------- Hidden hearts ----------
+    function placeHiddenHearts(count=6){
+      for(let i=0;i<count;i++){
+        const h=document.createElement('div'); h.className='hidden-heart'; h.textContent='❤';
+        h.style.left=Math.random()*90+'%'; h.style.top=(10+Math.random()*75)+'%';
+        document.body.appendChild(h);
+        h.addEventListener('click',(e)=>{ heartFireworks(e.clientX,e.clientY,22); h.remove(); });
+      }
+    }
+    placeHiddenHearts();
+
+    // ---------- Stages logic ----------
+    const nameInput = document.getElementById('name');
+    const who = document.getElementById('who');
+    const you2 = document.getElementById('youName2');
+    document.getElementById('next0').addEventListener('click',()=>{
+      const v = nameInput.value.trim(); if(v) { who.textContent=v; you2.textContent=v; }
+      show('stage1');
+    });
+
+    // Runaway button behaviour
+    const noBtn = document.getElementById('noBtn');
+    let fleeLevel = 1;
+    function flee(){
+      fleeLevel = Math.min(fleeLevel+1, 18);
+      const zone = noBtn.parentElement.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      const maxX = zone.width - btn.width; const maxY = zone.height - btn.height;
+      const jump = 24 + fleeLevel * 14;
+      let x = (Math.random()*maxX - maxX/2) + (Math.random()*jump*(Math.random()>.5?1:-1));
+      let y = (Math.random()*maxY - maxY/2) + (Math.random()*jump*(Math.random()>.5?1:-1));
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    ['mouseenter','touchstart','click'].forEach(ev=> noBtn.addEventListener(ev,(e)=>{e.preventDefault(); flee(); randomEmoji(e.clientX||innerWidth/2, e.clientY||innerHeight/2); }));
+
+    document.getElementById('okBtn').addEventListener('click',()=> show('stage2'));
+
+    // Mini-game: catch the panda
+    const zone = document.getElementById('game');
+    const panda = document.getElementById('panda');
+    const scoreEl = document.getElementById('score');
+    let score=0, speed=900;
+    function movePanda(){
+      const r = zone.getBoundingClientRect();
+      const x = 20 + Math.random()*(r.width-80); const y = 20 + Math.random()*(r.height-80);
+      panda.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    function tick(){ movePanda(); setTimeout(tick, speed); }
+    setTimeout(tick, 300);
+    panda.addEventListener('click', (e)=>{
+      e.stopPropagation(); score++; scoreEl.textContent=score;
+      heartFireworks(e.clientX,e.clientY,24); randomEmoji(e.clientX,e.clientY);
+      speed = Math.max(260, speed-90);
+      if(score>=5){
+        heartFireworks(innerWidth/2, innerHeight/2, 50);
+        setTimeout(()=>{ show('stage3'); }, 700);
+      }
+    });
+
+    document.getElementById('moreHearts').addEventListener('click',(e)=>{
+      const r = e.currentTarget.getBoundingClientRect(); heartFireworks(r.left+r.width/2, r.top);
+    });
+    document.getElementById('next2').addEventListener('click',()=> show('stage3'));
+
+    document.getElementById('submitAns').addEventListener('click',()=>{
+      const a = document.getElementById('ans').value.trim();
+      const hint = document.getElementById('hint');
+      if(a==='2'){ show('stage4'); heartFireworks(innerWidth/2, innerHeight/2, 64); }
+      else if(a){ hint.textContent = 'Almost! Try again, smarty 💡'; setTimeout(()=>hint.textContent='', 1400); }
+    });
+
+    document.getElementById('fireBtn').addEventListener('click',(e)=>{
+      const r = e.currentTarget.getBoundingClientRect(); heartFireworks(r.left+r.width/2, r.top);
+    });
+    document.getElementById('again').addEventListener('click',()=>{
+      show('stage0'); fleeLevel=1; noBtn.style.transform='translate(-50%, -50%)'; document.getElementById('ans').value=''; score=0; scoreEl.textContent='0'; speed=900; movePanda();
+    });
+
+    // Idle cute spawners
+    setInterval(()=>{ randomEmoji(Math.random()*innerWidth, innerHeight - 40 - Math.random()*200); }, 1300);
+
+    // First stage visible by default
+    show('stage0');
+  </script>
+</body>
+</html>
